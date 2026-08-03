@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-forest-dark: #07120c;
+  --bg-forest-card: rgba(14, 31, 22, 0.75);
+  --gold-accent: #d4af37;
+  --gold-light: #f3e5ab;
+  --sage-green: #8ba892;
+  --bark-brown: #5c4335;
+}
+
+body {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  background-color: #07120c;
+  color: #e3ece6;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism card effect */
+.glass-panel {
+  background: rgba(13, 31, 21, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.glass-panel-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #07120c;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3d2c;
+  border-radius: 4px;
+  border: 2px solid #07120c;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* Print CSS for portfolio export */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break-after {
+    page-break-after: always;
+  }
+  .glass-panel {
+    background: #ffffff !important;
+    border: 1px solid #ddd !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+  }
+}
